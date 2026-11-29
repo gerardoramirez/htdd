@@ -2,7 +2,12 @@
 
 Dated practice summaries live in [REVISIONS/](REVISIONS/README.md).
 
-Latest: [2026-11-19](REVISIONS/2026-11-19.md).
+Latest: [2026-11-28](REVISIONS/2026-11-28.md).
+
+## Starter kit folders (2026-11-28)
+
+- `METHOD/` is one reserved file. The four empty snapshot folders are no longer part of the kit. A snapshot creates them when a product asks for one.
+- `HUMAN_TRUTHS/` and `DISCOVERIES/` at the repository root stay the method. The same names inside the kit stay the product's blank pages.
 
 ## Adoption on an existing product (2026-11-19)
 

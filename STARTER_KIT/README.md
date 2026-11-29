@@ -2,7 +2,7 @@
 
 This folder is everything a product needs to begin Human Truth Driven Design.
 
-Copy it into the product repository. From that moment the product owns the files at the kit root. The methodology repository stays the source of philosophy and practice. A reserved [METHOD/](METHOD/) folder is where those essays copy in later, without touching project work.
+Copy it into the product repository. From that moment the product owns the files at the kit root. The methodology repository stays the source of philosophy and practice. [METHOD/](METHOD/) is one reserved folder. The essays stay in the methodology repository until a product asks for its own snapshot.
 
 The files in this kit do not assume a path. They work wherever the team keeps product writing.
 
@@ -12,7 +12,7 @@ The files in this kit do not assume a path. They work wherever the team keeps pr
 
 Copy the contents of this folder, including `METHOD/`.
 
-Do not copy `FOUNDATIONS/`, `METHODOLOGY/`, the canonical `HUMAN_TRUTHS/` registry, `CASE_STUDIES/`, or the methodology `DISCOVERIES/` log into the kit root. Those remain in the HTDD repository until they are ready. Then they copy into [METHOD/](METHOD/). [SOURCE.md](SOURCE.md) points at the origin.
+Do not copy `FOUNDATIONS/`, `METHODOLOGY/`, the canonical `HUMAN_TRUTHS/` registry, `CASE_STUDIES/`, or the methodology `DISCOVERIES/` log into this kit. Those stay in the HTDD repository. A product that wants them beside its own writing copies them into [METHOD/](METHOD/) later. That copy creates the child folders. [SOURCE.md](SOURCE.md) points at the origin.
 
 ---
 
@@ -73,7 +73,20 @@ When all three values are set:
 | [MILESTONES/](MILESTONES/) | Approved phases of product understanding and implementation |
 | [CHECKLISTS/](CHECKLISTS/) | Optional working lists |
 | [LESSONS_LEARNED.md](LESSONS_LEARNED.md) | What this product taught the team |
-| [METHOD/](METHOD/) | Reserved snapshot of HTDD method essays. No product writing. |
+| [METHOD/](METHOD/) | One reserved file. Essays stay in the methodology repository until a product asks for a snapshot. |
+
+---
+
+## Same names
+
+The methodology repository and this kit use two names twice. They are not copies of the same work.
+
+| Name | In the methodology repository | In this kit |
+| --- | --- | --- |
+| `HUMAN_TRUTHS/` | The canonical registry. It is a draft with no entries. | This product's truths. |
+| `DISCOVERIES/` | The methodology log. | Realizations from this product. |
+
+`FOUNDATIONS/` and `METHODOLOGY/` live only in the methodology repository. They are not copied into the kit root. They appear under `METHOD/` only after a snapshot.
 
 ---
 
@@ -156,7 +169,7 @@ When one of those applies, start from the governing milestone. Name the area. Op
 
 Three kinds of change. They are handled differently.
 
-**Method snapshot.** When `FOUNDATIONS/`, `METHODOLOGY/`, the canonical `HUMAN_TRUTHS/`, or `DISCOVERIES/` in the HTDD repository are ready, copy those trees into the matching children of `METHOD/`. Same folder names. Do not copy `STARTER_KIT/`, `CASE_STUDIES/`, or the HTDD root README. It is safe to refresh `METHOD/` the same way later. Those paths must not contain product work.
+**Method snapshot.** Optional. The essays stay in the HTDD repository until a product wants a local copy. Then copy these trees into `METHOD/`. The commands create the child folders. Same folder names. Do not copy `STARTER_KIT/`, `CASE_STUDIES/`, or the HTDD root README. It is safe to refresh those four trees later the same way. They must not contain product work.
 
 ```text
 cp -R FOUNDATIONS/.   path/to/docs/htdd/METHOD/FOUNDATIONS/
@@ -190,6 +203,8 @@ Classifying old documents is not a gate. A milestone still governs only after a 
 This note is for a copy that already has the kit. A product that predates the kit follows [When the product already exists](#when-the-product-already-exists).
 
 Projects that already copied the kit do not receive later operating rules by refreshing `METHOD/`.
+
+A copy that already has `METHOD/FOUNDATIONS`, `METHOD/METHODOLOGY`, `METHOD/HUMAN_TRUTHS`, and `METHOD/DISCOVERIES`, each holding only the reserved README, may delete those four folders. Leave `METHOD/README.md`. If any of those folders already holds copied essays, leave that folder.
 
 Add `MILESTONES/CURRENT.md`, `MILESTONES/AREAS.md`, and `MILESTONES/RELEASE_LOG.md` if they are missing. Point `CURRENT.md` only after the new milestone names the exclusions this product binds. Replace any `AGENTS.md` that hardcodes a milestone folder with the current `AGENTS.md`. If an older copy tells every project to bind another product's exclusions, replace that sentence with this product's own list. Do not overwrite filled milestone work.
 

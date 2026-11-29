@@ -38,10 +38,7 @@ The destination is a convention, not a requirement. Recommended: `docs/htdd/`. A
   CHECKLISTS/
   LESSONS_LEARNED.md
   METHOD/
-    FOUNDATIONS/
-    METHODOLOGY/
-    HUMAN_TRUTHS/
-    DISCOVERIES/
+    README.md
 ```
 
 Files at the destination root are the project's living files. They come from a one-time copy of `STARTER_KIT/`.
@@ -52,6 +49,6 @@ Point `CURRENT.md` at a milestone only after that folder has `MILESTONE_SUMMARY.
 
 A product that already exists before the copy is not a blank start. The running product is baseline. Lived experience is evidence. Only what a milestone names is governing. The product's own specs keep what it does and how it is built. See [When the product already exists](../STARTER_KIT/README.md#when-the-product-already-exists).
 
-`METHOD/` is a reserved snapshot. No product writing. When `FOUNDATIONS/`, `METHODOLOGY/`, the canonical `HUMAN_TRUTHS/` registry, or the methodology `DISCOVERIES/` log are ready, copy those trees from the HTDD repository into the matching children of `METHOD/`. Do not copy them into the destination root.
+`METHOD/` is one reserved folder. No product writing. The essays stay in the HTDD repository. A product that wants a local snapshot copies `FOUNDATIONS/`, `METHODOLOGY/`, the canonical `HUMAN_TRUTHS/` registry, and the methodology `DISCOVERIES/` log into `METHOD/`. That copy creates those child folders. Do not copy them into the destination root, and do not create the empty folders in advance.
 
 How to copy and update: [STARTER_KIT/README.md](../STARTER_KIT/README.md).

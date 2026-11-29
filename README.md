@@ -339,6 +339,8 @@ Start with [Experience Boards](METHODOLOGY/EXPERIENCE_BOARDS.md), [Experience Ar
 
 A copy-ready workspace for a new HTDD project. See [Start a project](#start-a-project).
 
+`HUMAN_TRUTHS/` and `DISCOVERIES/` also appear inside this folder. Those are blank pages a product fills. The folders at this repository's root are the method. `STARTER_KIT/METHOD/` is one reserved file, not another copy of Foundations or Methodology.
+
 ---
 
 ## CASE_STUDIES

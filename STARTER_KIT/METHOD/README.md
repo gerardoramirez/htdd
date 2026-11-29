@@ -1,10 +1,10 @@
 # Method snapshot
 
-This folder is reserved for copies of Human Truth Driven Design methodology.
+This folder is one reserved place. It is not a second Foundations, Methodology, Human Truths, or Discoveries.
 
-Do not write product work here. Project truths, boards, discoveries, milestones, bootstrap, and lessons live in the sibling folders above this one. This project's `HUMAN_TRUTHS/` is not the canonical HTDD registry.
+Do not write product work here. This product's truths belong in the sibling `HUMAN_TRUTHS/` folder. This product's discoveries belong in the sibling `DISCOVERIES/` folder.
 
-When the essays in the HTDD repository are ready, copy these trees from that repository's root into the matching children here:
+The essays stay in the HTDD repository. Read them there. Copy them into this folder only when this product needs its own snapshot. The copy creates the child folders. They are not part of the kit until then.
 
 ```text
 cp -R FOUNDATIONS/.   METHOD/FOUNDATIONS/
@@ -15,4 +15,4 @@ cp -R DISCOVERIES/.   METHOD/DISCOVERIES/
 
 Do not copy `STARTER_KIT/`, `CASE_STUDIES/`, or the HTDD root README into this folder.
 
-It is safe to refresh these four trees later the same way. They must not contain product writing.
+A later refresh uses the same commands. Those paths must not contain product writing. If this folder still has only this file, leave it that way.
