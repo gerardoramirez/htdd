@@ -8,6 +8,7 @@ Write one file per day when the work is large enough to lose. Name it `YYYY-MM-D
 
 | Date | Summary |
 | --- | --- |
+| [2026-12-08](2026-12-08.md) | A product can name more than one governing workstream, and a dependency label stops a change that would affect the other |
 | [2026-11-28](2026-11-28.md) | The starter kit keeps one reserved method folder, and the empty snapshot folders are no longer shipped |
 | [2026-11-19](2026-11-19.md) | A product that already exists can take the kit, a team can name more than two people, and a milestone can record a decision to do something later |
 | [2026-11-17](2026-11-17.md) | A new kit copy starts at three questions, and a team can govern a milestone without an experience arc |

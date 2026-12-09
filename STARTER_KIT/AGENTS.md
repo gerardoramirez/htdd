@@ -28,19 +28,25 @@ If the product already exists, read "When the product already exists" in `README
 
 ## Once a milestone is governing
 
-Before doing implementation work, read `MILESTONES/CURRENT.md`. It names one governing milestone. Read only that folder.
+Before doing implementation work, read `MILESTONES/CURRENT.md`. It names every governing workstream. A product doing one thing has one entry. Read the entry for the work in hand, then only that folder. Also read the still-in-force list and the Dependency order lines of every other governing milestone. Do not read the rest of those folders. If the work does not name an entry and more than one is listed, stop. Do not pick the first entry.
 
-Do not hardcode a milestone folder name from memory or from an older copy of this file. Do not sort `MILESTONES/` to guess. Do not read any other milestone folder, `MILESTONES/archive/`, or `MILESTONES/archive/RELEASE_LOG.md`.
+Do not hardcode a milestone folder name from memory or from an older copy of this file. Do not sort `MILESTONES/` to guess. Do not read any other milestone folder, except those still-in-force lists and Dependency order lines. Do not read `MILESTONES/archive/`, or `MILESTONES/archive/RELEASE_LOG.md`.
 
 ## Implementation stops
 
 Operating rules. Not a Human Truth.
 
-If this file names a milestone folder, or tells an agent to sort `MILESTONES/`, and `MILESTONES/CURRENT.md` is missing or names a different folder, stop. The agent file is stale. Do not guess the newest folder.
+If this file names a milestone folder, or tells an agent to sort `MILESTONES/`, and `MILESTONES/CURRENT.md` is missing or does not name that folder, stop. The agent file is stale. Do not guess the newest folder.
 
 If `MILESTONES/CURRENT.md` says there is no governing milestone yet, stop. The example folder shipped with the kit is a template. Do not implement from it.
 
-A milestone cannot become governing until it has `MILESTONE_SUMMARY.md` and a short still-in-force list. That list names the exclusions this product binds. A later milestone restates the exclusions that remain from its predecessor, or names the predecessor file in `MILESTONES/AREAS.md`. A sentence that only names the predecessor is not that list. A first milestone names the exclusions it binds. Do not point `CURRENT.md` at the folder until that list is written. Do not copy another product's exclusions into the list.
+A milestone cannot become governing until it has `MILESTONE_SUMMARY.md` and a short still-in-force list. That list names the exclusions this product binds. The first governing milestone names those product exclusions. A later or parallel milestone restates them, or names the predecessor file in `MILESTONES/AREAS.md`. A sentence that only names the predecessor is not that list. A workstream may add exclusions. An added exclusion binds that workstream until a person restates it on the other governing lists. A workstream may not omit a product exclusion. An agent does not copy a list across to finish one. Do not point `CURRENT.md` at the folder until that list is written. Do not copy another product's exclusions into the list.
+
+Stop, and a person revises the lists or `MILESTONES/AREAS.md`, when two governing still-in-force lists disagree about the same move, when two governing milestones would both be the last file for the same area, or when two governing milestones would leave the same living root file in disagreement. A living root file is a truth, a principle, a board, or a lesson. The later folder does not win.
+
+When `MILESTONES/CURRENT.md` names more than one workstream, a change that would touch something another governing workstream also uses is written under Dependency order on both milestone summaries before the build. The line names both workstreams, the thing affected, and which workstream lands first. The thing affected is an area, a living root file, a still-in-force exclusion, a contract that milestone names, or a ticket. The same line is on both summaries. If the two copies disagree, stop. An affecting change with no line does not proceed. When the line says the other workstream lands first, this ticket does not include that change, and it names that workstream under what it will not absorb. A person may rewrite which side lands first. An agent does not. With one governing workstream, Dependency order stays the sequence inside that milestone.
+
+A folder that is not listed in `MILESTONES/CURRENT.md` is not governing. Before any build, including a draft or a prototype, check every governing still-in-force list. If the build conflicts, stop. Building a draft does not make it governing. Its artifacts stay in the draft folder.
 
 Do not build a Deferred item inside that milestone, and do not rewrite it as an exclusion to make the list easier to finish.
 
@@ -61,7 +67,7 @@ Treat `PROTOTYPE_IMPLEMENTATION_TICKETS.md` as the ticket source, but do not imp
 
 Notes in this file that name an arc, a beat, a gift, Product Gravity, or an Arc Steward apply when `experience_arc` is `true`. When it is `false`, skip those notes. Exclusions, the status record, and the ticket completion classes still apply.
 
-Incoming implementation artifacts belong in the governing milestone's `implementation_artifacts/` folder. Do not put them in `METHOD/`, `HUMAN_TRUTHS/`, `EXPERIENCE_BOARDS/`, or a guessed later milestone folder.
+Incoming implementation artifacts belong in the milestone for the work in hand, in its `implementation_artifacts/` folder. Do not put them in `METHOD/`, `HUMAN_TRUTHS/`, `EXPERIENCE_BOARDS/`, or a guessed later milestone folder.
 
 ## Incomplete bootstrap
 
@@ -83,15 +89,15 @@ Do not reopen earlier design decisions unless a contradiction is found, a Human 
 
 When a later phase meets an excluded move again, withhold or retire it. Confirming the exclusion does not reopen the design, and the old surface does not become the next brief.
 
-When one of those exceptions applies, start from the governing milestone. Name the area. Read `MILESTONES/AREAS.md` and open only the file it names. If that file does not explain the failure, read that milestone's release entry, then the one predecessor it names. Stop there unless the user names another folder.
+When one of those exceptions applies, start from the workstream the failure belongs to. If it does not name a workstream and `MILESTONES/CURRENT.md` lists more than one, stop. Name the area. Read `MILESTONES/AREAS.md` and open only the file it names. If that file does not explain the failure, read that milestone's release entry, then the one predecessor it names. Stop there unless the user names another folder.
 
 ## Release and archive
 
-When a milestone is completed or materially updated, write a short release entry in its `MILESTONE_SUMMARY.md` and append the same entry to `MILESTONES/RELEASE_LOG.md`. That log holds only the governing milestone's entries. Build work reads the milestone, not the log.
+When a milestone is completed or materially updated, write a short release entry in its `MILESTONE_SUMMARY.md` and append the same entry to `MILESTONES/RELEASE_LOG.md`. That log holds an entry for each milestone named in `MILESTONES/CURRENT.md`. When one of those milestones is archived, move only its entries. Build work reads the milestone, not the log.
 
-Archive a milestone only when a new milestone is governing, and every decision that still binds is restated on the new release entry or named as absorbed into a living root file. If the only copy of a binding decision lives in the closed milestone, `MILESTONES/AREAS.md` must point at that file.
+Archive one workstream when its successor is governing, or when a person closes it and another governing workstream remains. Every decision that still binds is restated on a remaining governing milestone or named as absorbed into a living root file. If the milestone being closed holds the only full product exclusion list, the remaining milestones restate that list first. If the only copy of a binding decision lives in the closed milestone, `MILESTONES/AREAS.md` must point at that file. Remove Dependency order lines that name the closed workstream only after the landed-first work is on a remaining milestone, or a person withdraws the dependency.
 
-Then move the closed folder to `MILESTONES/archive/`, move its release entries to `MILESTONES/archive/RELEASE_LOG.md`, point `CURRENT.md` at the new folder only after its still-in-force list is written, and update `AREAS.md` for areas the closed milestone last touched.
+Then move the closed folder to `MILESTONES/archive/`, move its release entries to `MILESTONES/archive/RELEASE_LOG.md`, point `MILESTONES/CURRENT.md` at a new folder only after its still-in-force list is written, leave every other governing entry in place, and update `AREAS.md` for areas the closed milestone last touched.
 
 ## Build-time rules
 
@@ -113,7 +119,7 @@ Observed from practice. Operating rules for how work closes. Not a Human Truth.
 
 Every ticket names one completion class: Specification, Implementation, Automated verification, Human validation, or Freeze or handoff.
 
-A ticket names what it will not absorb, including the next product slice. That edge is what lets one issue and one branch finish.
+A ticket names what it will not absorb, including the next product slice and, when a Dependency order line says this ticket is not the side that lands first, the other workstream. That edge is what lets one issue and one branch finish.
 
 Record state as Implemented, Automatically verified, Ready for validation, Human validated, or Accepted. A later state is not a name for an earlier event.
 
@@ -123,7 +129,7 @@ A change to a sentence, a route purpose, or an access rule that appears in a gov
 
 A follow-up pull request states whether it completes a ticket, repairs a finding, adds evidence, or changes the governing contract. A follow-up commit that fixes a syntax error, a crash, or a dependency pin from the previous pull request means that pull request did not close.
 
-Keep one status record on the governing milestone's `MILESTONE_SUMMARY.md`: dependency order, merged pull requests, open findings, deferred validation, the latest authoritative test counts, the freeze candidate, and the accepted freeze. Evidence notes cite that record.
+Keep one status record on the governing milestone's `MILESTONE_SUMMARY.md`: dependency order, merged pull requests, open findings, deferred validation, the latest authoritative test counts, the freeze candidate, and the accepted freeze. When `MILESTONES/CURRENT.md` names more than one workstream, Dependency order names both workstreams, the thing affected, and which workstream lands first. The same line is on the other milestone. Evidence notes cite that record.
 
 Whether work is done is read from that record and the merged pull requests. A chat or a session capture is not the lasting record.
 

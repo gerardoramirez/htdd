@@ -112,13 +112,19 @@ Root folders contain living canonical project truth.
 Milestone folders contain reviewed context, decisions, snapshots, and implementation artifacts for a specific phase.
 A milestone must not silently fork or replace a canonical root artifact.
 
-Before starting new work, read [MILESTONES/CURRENT.md](MILESTONES/CURRENT.md). It names one governing milestone. Read only that folder. Incoming implementation artifacts belong in that milestone's `implementation_artifacts/` folder, not in a guessed later folder.
+Before starting new work, read [MILESTONES/CURRENT.md](MILESTONES/CURRENT.md). It names every governing workstream. A product doing one thing has one entry. Read the entry for the work in hand, then only that folder. Also read the still-in-force list and the Dependency order lines of every other governing milestone. Do not read the rest of those folders. If the work does not name an entry and more than one is listed, stop. Do not pick the first entry. Incoming implementation artifacts belong in that milestone's `implementation_artifacts/` folder, not in a guessed later folder.
 
-If `AGENTS.md` names a milestone folder, or tells an agent to sort `MILESTONES/`, and `MILESTONES/CURRENT.md` is missing or names a different folder, stop. The agent file is stale. Do not guess the newest folder.
+If `AGENTS.md` names a milestone folder, or tells an agent to sort `MILESTONES/`, and `MILESTONES/CURRENT.md` is missing or does not name that folder, stop. The agent file is stale. Do not guess the newest folder.
 
 If `MILESTONES/CURRENT.md` does not name a real milestone folder, stop. `001_EXAMPLE_MILESTONE` is a template. It is not governing.
 
-A milestone cannot become governing until it has `MILESTONE_SUMMARY.md` and a short still-in-force list. That list names the exclusions this product binds. A later milestone restates the exclusions that remain from its predecessor, or names the predecessor file in [MILESTONES/AREAS.md](MILESTONES/AREAS.md). A sentence that only names the predecessor is not that list. A first milestone names the exclusions it binds. Do not point `CURRENT.md` at the folder until that list is written. Do not copy another product's exclusions into the list.
+A milestone cannot become governing until it has `MILESTONE_SUMMARY.md` and a short still-in-force list. That list names the exclusions this product binds. The first governing milestone names those product exclusions. A later or parallel milestone restates them, or names the predecessor file in [MILESTONES/AREAS.md](MILESTONES/AREAS.md). A sentence that only names the predecessor is not that list. A workstream may add exclusions. An added exclusion binds that workstream until a person restates it on the other governing lists. A workstream may not omit a product exclusion. An agent does not copy a list across to finish one. Do not point `CURRENT.md` at the folder until that list is written. Do not copy another product's exclusions into the list.
+
+Stop, and a person revises the lists or [MILESTONES/AREAS.md](MILESTONES/AREAS.md), when two governing still-in-force lists disagree about the same move, when two governing milestones would both be the last file for the same area, or when two governing milestones would leave the same living root file in disagreement. A living root file is a truth, a principle, a board, or a lesson. The later folder does not win.
+
+When `MILESTONES/CURRENT.md` names more than one workstream, a change that would touch something another governing workstream also uses is written under Dependency order on both milestone summaries before the build. The line names both workstreams, the thing affected, and which workstream lands first. The thing affected is an area, a living root file, a still-in-force exclusion, a contract that milestone names, or a ticket. The same line is on both summaries. If the two copies disagree, stop. An affecting change with no line does not proceed. When the line says the other workstream lands first, this ticket does not include that change, and it names that workstream under what it will not absorb. A person may rewrite which side lands first. An agent does not. With one governing workstream, Dependency order stays the sequence inside that milestone.
+
+A folder that is not listed in `MILESTONES/CURRENT.md` is not governing. Before any build, including a draft or a prototype, check every governing still-in-force list. If the build conflicts, stop. Building a draft does not make it governing. Its artifacts stay in the draft folder.
 
 A Deferred section is a decision to do something later. Do not build it inside the governing milestone, and do not move it into the still-in-force list. It is not an `[open]` line, and it is not deferred validation in the status record.
 
@@ -126,7 +132,7 @@ A quality pass restates the milestone's job. A quality-pass milestone cannot add
 
 Read the milestone's `MILESTONE_SUMMARY.md`, including its release entries, for governing root truth sources, and `BOARD_SNAPSHOT.md` for the reviewed state of [EXPERIENCE_BOARDS/](EXPERIENCE_BOARDS/). Do not treat milestone files as replacements for those root artifacts.
 
-Do not read any other milestone folder, `MILESTONES/archive/`, or the archived release log. `MILESTONES/RELEASE_LOG.md` holds high-level entries for the governing milestone only. `MILESTONES/AREAS.md` names the last file for each area when troubleshooting.
+Do not read any other milestone folder, except the still-in-force list and the Dependency order lines of every other governing milestone. Do not read `MILESTONES/archive/`, or the archived release log. `MILESTONES/RELEASE_LOG.md` holds high-level entries for each milestone named in `MILESTONES/CURRENT.md`. `MILESTONES/AREAS.md` names the last file for each area when troubleshooting. Two governing milestones must not both be the last file for the same area.
 
 When working from an HTDD milestone, read the milestone's `implementation_artifacts/` folder before creating tickets, specs, UI, or code.
 
@@ -150,7 +156,7 @@ Named Product Gravity is an implementation tool. A refusal or a replacement name
 
 A change to a sentence, a route purpose, or an access rule that appears in a governing contract is a contract change. The same change updates the milestone status record. Code that disagrees with the contract is not done. Updating a test to match warmer copy, without that record, is a contract change done backwards. A ticket is not implemented while a test that locks its contract is red. A follow-up commit that fixes a syntax error, a crash, or a dependency pin from the previous pull request means that pull request did not close.
 
-Observed, not doctrine: refusals prevent the wrong product; they do not prove the right emotional experience. Time can proxy readiness, but it is not readiness. Review chrome must stay labeled. Green tests do not replace Arc Steward playback. A ticket names one completion class and closes inside that class. A ticket names what it will not absorb, including the next product slice. That edge is what lets one issue and one branch finish. Whether work is done is read from the milestone status record and the merged pull requests. A chat or a session capture is not the lasting record. Deferred human validation stays on the milestone validation ticket. Automated checks are not named-reviewer approval. Participant evidence stays outside Git. A participant-testing candidate demonstrates the end-to-end product journey. A defect stays inside the current shell and the current beat. It does not become a new surface, a new product, or a new beat. Adding product so the work feels finished starts the backlog again.
+Observed, not doctrine: refusals prevent the wrong product; they do not prove the right emotional experience. Time can proxy readiness, but it is not readiness. Review chrome must stay labeled. Green tests do not replace Arc Steward playback. A ticket names one completion class and closes inside that class. A ticket names what it will not absorb, including the next product slice and, when a Dependency order line says this ticket is not the side that lands first, the other workstream. That edge is what lets one issue and one branch finish. Whether work is done is read from the milestone status record and the merged pull requests. A chat or a session capture is not the lasting record. Deferred human validation stays on the milestone validation ticket. Automated checks are not named-reviewer approval. Participant evidence stays outside Git. A participant-testing candidate demonstrates the end-to-end product journey. A defect stays inside the current shell and the current beat. It does not become a new surface, a new product, or a new beat. Adding product so the work feels finished starts the backlog again.
 
 Do not reopen earlier design decisions unless:
 
@@ -161,7 +167,7 @@ Do not reopen earlier design decisions unless:
 
 When a later phase meets an excluded move again, withhold or retire it. Confirming the exclusion does not reopen the design, and the old surface does not become the next brief.
 
-When one of those applies, start from the governing milestone. Name the area. Open only the file `MILESTONES/AREAS.md` names. If that file does not explain the failure, read that milestone's release entry, then the one predecessor it names.
+When one of those applies, start from the workstream the failure belongs to. If it does not name a workstream and `MILESTONES/CURRENT.md` lists more than one, stop. Name the area. Open only the file `MILESTONES/AREAS.md` names. If that file does not explain the failure, read that milestone's release entry, then the one predecessor it names.
 
 ---
 
@@ -207,6 +213,8 @@ Projects that already copied the kit do not receive later operating rules by ref
 A copy that already has `METHOD/FOUNDATIONS`, `METHOD/METHODOLOGY`, `METHOD/HUMAN_TRUTHS`, and `METHOD/DISCOVERIES`, each holding only the reserved README, may delete those four folders. Leave `METHOD/README.md`. If any of those folders already holds copied essays, leave that folder.
 
 Add `MILESTONES/CURRENT.md`, `MILESTONES/AREAS.md`, and `MILESTONES/RELEASE_LOG.md` if they are missing. Point `CURRENT.md` only after the new milestone names the exclusions this product binds. Replace any `AGENTS.md` that hardcodes a milestone folder with the current `AGENTS.md`. If an older copy tells every project to bind another product's exclusions, replace that sentence with this product's own list. Do not overwrite filled milestone work.
+
+A `CURRENT.md` that names one folder still governs that workstream. Replace the sentences that say it names one governing milestone with the current kit sentences. Add a second entry only after a person has written the new folder's still-in-force list, including the product exclusions. Do not invent a second entry. When two workstreams are listed, write a Dependency order line on both milestone summaries before a change that would affect the other. Leave a filled exclusion list as the person wrote it.
 
 A later kit may add a blank Deferred heading, or room on the internal bootstrap for more than one audience. Copy those empty lines by hand. Do not overwrite a filled bootstrap, a filled exclusion list, or a decision a person already wrote. Do not invent an audience, a boundary, or a deferral to fill them.
 

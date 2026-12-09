@@ -40,9 +40,15 @@ When a governance trigger calls for a DDR and the DDR does not exist, proceed on
 
 Operating rules. Not a Human Truth. These are implementation stops.
 
-If a product `AGENTS.md` names a milestone folder, or tells an agent to sort `MILESTONES/`, and `MILESTONES/CURRENT.md` is missing or names a different folder, stop. The agent file is stale. Do not guess the newest folder.
+`MILESTONES/CURRENT.md` names every governing workstream. One entry is a complete file. Read the entry for the work in hand, then only that folder, plus the still-in-force list and the Dependency order lines of every other governing milestone. If the work does not name an entry and more than one is listed, stop. Do not pick the first entry.
 
-A milestone cannot become governing until it has `MILESTONE_SUMMARY.md` and a short still-in-force list. That list names the exclusions this product binds. A later milestone restates the exclusions that remain from its predecessor, or names the predecessor file in `AREAS.md`. A sentence that only names the predecessor is not that list. A first milestone names the exclusions it binds. Do not copy another product's exclusions into the list.
+If a product `AGENTS.md` names a milestone folder, or tells an agent to sort `MILESTONES/`, and `MILESTONES/CURRENT.md` is missing or does not name that folder, stop. The agent file is stale. Do not guess the newest folder.
+
+A milestone cannot become governing until it has `MILESTONE_SUMMARY.md` and a short still-in-force list. That list names the exclusions this product binds. The first governing milestone names those product exclusions. A later or parallel milestone restates them, or names the predecessor file in `AREAS.md`. A sentence that only names the predecessor is not that list. A workstream may add exclusions. An added exclusion binds that workstream until a person restates it on the other governing lists. A workstream may not omit a product exclusion. Do not copy another product's exclusions into the list.
+
+Stop when two governing still-in-force lists disagree about the same move, when two governing milestones would both be the last file for the same area, or when two governing milestones would leave the same living root file in disagreement. The later folder does not win. A person revises the lists or the area map.
+
+When more than one workstream is governing, a change that would touch something another workstream also uses is written under Dependency order on both milestone summaries before the build. The line names both workstreams, the thing affected, and which workstream lands first. An affecting change with no line does not proceed. When the line says the other workstream lands first, the ticket names that workstream under what it will not absorb and does not include that change.
 
 ---
 
@@ -129,7 +135,7 @@ A ticket may depend on another class. It does not absorb that class's work.
 
 Operating rules. Not a Human Truth.
 
-A ticket also names what it will not absorb, including the next product slice. That edge is what lets one issue and one branch finish.
+A ticket also names what it will not absorb, including the next product slice and, when a Dependency order line says this ticket is not the side that lands first, the other workstream. That edge is what lets one issue and one branch finish.
 
 A quality pass restates the milestone's job. Accessibility, device playback, and named review can still be open after the code has merged.
 

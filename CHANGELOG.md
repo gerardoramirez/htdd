@@ -2,7 +2,14 @@
 
 Dated practice summaries live in [REVISIONS/](REVISIONS/README.md).
 
-Latest: [2026-11-28](REVISIONS/2026-11-28.md).
+Latest: [2026-12-08](REVISIONS/2026-12-08.md).
+
+## Parallel workstreams (2026-12-08)
+
+- `MILESTONES/CURRENT.md` names every governing workstream. One entry is a complete file. A second entry is how parallel work is named.
+- Every workstream binds the product exclusions. A workstream may add exclusions and may not omit a product exclusion.
+- A change that would affect another governing workstream is written under Dependency order on both milestones before it is built. The side that does not land first leaves that change out.
+- Two governing lists that disagree, two owners of one area, or two edits that would disagree on a living root file stop for a person.
 
 ## Starter kit folders (2026-11-28)
 

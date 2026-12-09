@@ -1,6 +1,8 @@
 # Areas
 
-One current file per product area. Each row points at the last file that touched that area. The file may live in the governing milestone or under `archive/`.
+One current file per product area. Each row points at the last file that touched that area. The file may live in a governing milestone or under `archive/`.
+
+Two governing milestones must not both be the last file for the same area. Stop. A person names which workstream owns the area.
 
 This is not a history. The predecessor named on that milestone's release entry is the one hop back.
 
@@ -10,7 +12,7 @@ A still-in-force list may name a file in this map instead of restating an exclus
 
 ## Troubleshooting
 
-Start at the governing milestone, including its release entries.
+Start at the workstream the failure belongs to, including its release entries. If the failure does not name a workstream and `CURRENT.md` lists more than one, stop. Do not pick the first entry.
 
 Name the area involved. Open only the file this map names for that area.
 

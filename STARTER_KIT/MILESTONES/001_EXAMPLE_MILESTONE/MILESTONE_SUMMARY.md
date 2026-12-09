@@ -12,6 +12,8 @@ A change to a sentence, a route purpose, or an access rule in a governing contra
 
 Dependency order:
 
+With one governing workstream, this is the sequence inside this milestone. When `MILESTONES/CURRENT.md` names more than one workstream, a line here names both workstreams, the thing one of them would affect, and which workstream lands first. Shape: `Depends on <other workstream> (<folder>): <thing affected>. <which workstream> lands first.` Write the same line on the other milestone. Leave this blank until a person writes it. An agent must not add a line to finish a build.
+
 Merged pull requests:
 
 Open findings:
@@ -65,13 +67,17 @@ Leave this blank until a person writes the decision. An agent must not fill it, 
 
 ## Next workstream
 
+The next step inside this milestone. A second governing workstream is another line in `MILESTONES/CURRENT.md`.
+
+Leave this blank until a person writes the next step.
+
 ## Release
 
 Write an entry here when this milestone is completed, and again when it is materially updated. Copy the same entry to `MILESTONES/RELEASE_LOG.md`. Newest first.
 
 This folder is a template. It is not governing. Copy it, then write the still-in-force list below before pointing `CURRENT.md` at the copy. A draft folder may be renamed until `CURRENT.md` points at it. After it governs, the name stays.
 
-That list names the exclusions this product binds. A later milestone restates the exclusions that remain from its predecessor, or names the predecessor file in `MILESTONES/AREAS.md`. A sentence that only names the predecessor is not that list. A first milestone names the exclusions it binds. Do not copy another product's exclusions into the list.
+That list names the exclusions this product binds. The first governing milestone names those product exclusions. A later or parallel milestone restates them, or names the predecessor file in `MILESTONES/AREAS.md`. A sentence that only names the predecessor is not that list. A parallel milestone may add exclusions. An added exclusion binds this milestone until a person restates it on the other governing lists. This milestone may not omit a product exclusion. Do not copy another product's exclusions into the list.
 
 A human writes the first list. These questions are a way in:
 

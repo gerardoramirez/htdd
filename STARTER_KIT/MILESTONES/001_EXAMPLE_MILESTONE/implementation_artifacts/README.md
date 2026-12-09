@@ -71,7 +71,7 @@ Observed, not doctrine:
 - A skipped reproducer names its blocker, owning ticket, removal condition, and status.
 - Automated checks are not approval by a named human reviewer, including the Arc Steward. A project names its own reviewers.
 - A participant-testing candidate demonstrates the end-to-end product journey. Participant evidence stays outside Git.
-- A ticket names what it will not absorb, including the next product slice. That edge is what lets one issue and one branch finish.
+- A ticket names what it will not absorb, including the next product slice. That edge is what lets one issue and one branch finish. When a Dependency order line says this ticket is not the side that lands first, the ticket names the other workstream here and does not include that change.
 - Whether work is done is read from the milestone status record and the merged pull requests. A chat or a session capture is not the lasting record.
 - A defect stays inside the current shell and the current beat. It does not become a new surface, a new product, or a new beat.
 - Adding product so the work feels finished starts the backlog again.
